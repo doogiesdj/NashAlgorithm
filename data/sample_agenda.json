@@ -1,0 +1,98 @@
+{
+  "agenda": {
+    "id":       "Agenda_NewCity",
+    "title":    "수도권 3기 신도시 개발 vs 그린벨트 보전",
+    "severity": 8
+  },
+  "agencies": [
+    {
+      "id":               "Agency_MOLIT",
+      "name":             "국토교통부",
+      "bias_factor":      1.21,
+      "time_urgency":     8,
+      "budget_influence": 0.75
+    },
+    {
+      "id":               "Agency_ME",
+      "name":             "환경부",
+      "bias_factor":      0.95,
+      "time_urgency":     4,
+      "budget_influence": 0.55
+    },
+    {
+      "id":               "Agency_PMO",
+      "name":             "국무조정실",
+      "bias_factor":      1.00,
+      "time_urgency":     6,
+      "budget_influence": 0.90
+    }
+  ],
+  "alternatives": [
+    {
+      "id":          "Alt_FullDev",
+      "name":        "전면 개발안",
+      "type":        "base",
+      "utility":     7.5,
+      "feasibility": 0.60,
+      "cost":        85000.0,
+      "proposed_by": ["Agency_MOLIT"],
+      "constraints": [
+        {
+          "id":   "Con_Legal_GreenbeltAct",
+          "type": "legal",
+          "desc": "개발제한구역의지정및관리에관한특별조치법 위반 가능성"
+        }
+      ]
+    },
+    {
+      "id":          "Alt_EcoCompromise",
+      "name":        "친환경 절충 개발안",
+      "type":        "compromise",
+      "utility":     8.2,
+      "feasibility": 0.78,
+      "cost":        72000.0,
+      "proposed_by": ["Agency_PMO"],
+      "constraints": [
+        {
+          "id":   "Con_Budget_EcoFund",
+          "type": "budget",
+          "desc": "생태 보상 기금 3000억 추가 필요"
+        },
+        {
+          "id":   "Con_Temporal_EIA",
+          "type": "temporal",
+          "desc": "환경영향평가 추가 소요: 18개월"
+        }
+      ]
+    },
+    {
+      "id":          "Alt_Conservation",
+      "name":        "보전 우선안",
+      "type":        "base",
+      "utility":     5.1,
+      "feasibility": 0.92,
+      "cost":        12000.0,
+      "proposed_by": ["Agency_ME"],
+      "constraints": []
+    },
+    {
+      "id":          "Alt_BrownfieldRedv",
+      "name":        "구도심 재개발 대체안",
+      "type":        "dominant",
+      "utility":     8.8,
+      "feasibility": 0.65,
+      "cost":        68000.0,
+      "proposed_by": ["Agency_MOLIT", "Agency_ME"],
+      "constraints": [
+        {
+          "id":   "Con_Legal_UrbanPlan",
+          "type": "legal",
+          "desc": "도시재정비촉진특별법 개정 필요"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    ["Agency_MOLIT", "Agency_ME"]
+  ]
+}
